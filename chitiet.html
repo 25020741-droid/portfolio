@@ -153,7 +153,8 @@
             document.getElementById('title').textContent = data.title;
             document.getElementById('objective').innerHTML = data.objective;
             document.getElementById('process').innerHTML = data.process;
-            document.getElementById('pdf-frame').src = data.pdf;
+            const absolutePdfUrl = new URL(data.pdf, window.location.href).href;
+            document.getElementById('pdf-frame').src = `https://docs.google.com/viewer?url=${encodeURIComponent(absolutePdfUrl)}&embedded=true`;
         } else {
             // Nếu người dùng nhập sai ID (ví dụ ?id=99)
             document.getElementById('title').style.display = 'none';
